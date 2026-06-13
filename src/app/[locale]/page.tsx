@@ -1,6 +1,7 @@
 import Image from "next/image";
+import { notFound } from "next/navigation";
 import { COMPANY } from "@/constants/company";
-import { HERO, HERO_STATS, SECTIONS, SERVICES } from "@/constants/landing";
+import { getLandingContent } from "@/constants/landing";
 import { Button } from "@/components/button";
 import { ContactModalButton } from "@/components/contact-modal-button";
 import { ProjectCard } from "@/components/project-card";
@@ -10,20 +11,37 @@ import { ServiceCard } from "@/components/service-card";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { emailHref, phoneHref } from "@/lib/contact";
+import { isLocale } from "@/lib/i18n";
 import { getProjects } from "@/lib/projects";
 import { organizationJsonLd, safeJsonLd } from "@/lib/seo";
 
-const PROJECTS = getProjects();
+type HomeProps = {
+  params: Promise<{ locale: string }>;
+};
 
-export default function Home() {
+export default async function Home({ params }: HomeProps) {
+  const { locale } = await params;
+
+  if (!isLocale(locale)) {
+    notFound();
+  }
+
+  const content = getLandingContent(locale);
+  const projects = getProjects(content.projectLabels);
+
   return (
     <>
-      <SiteHeader />
+      <SiteHeader
+        contactModal={content.contactModal}
+        header={content.header}
+        locale={locale}
+        navItems={content.navItems}
+      />
       <main id="top" className="aurum-space min-h-screen overflow-hidden">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: safeJsonLd(organizationJsonLd()),
+            __html: safeJsonLd(organizationJsonLd(locale)),
           }}
         />
 
@@ -33,23 +51,25 @@ export default function Home() {
             <Reveal>
               <div>
                 <p className="inline-flex rounded-md border border-cyan-300/30 bg-cyan-300/10 px-3 py-1 text-sm font-semibold text-cyan-100 shadow-[0_0_30px_rgba(34,211,238,0.12)]">
-                  {HERO.eyebrow}
+                  {content.hero.eyebrow}
                 </p>
                 <h1 className="mt-6 max-w-4xl text-5xl font-semibold tracking-tight text-white sm:text-6xl lg:text-7xl">
-                  {HERO.title}
+                  {content.hero.title}
                 </h1>
                 <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300 sm:text-xl">
-                  {HERO.description}
+                  {content.hero.description}
                 </p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                  <ContactModalButton>{HERO.primaryCta}</ContactModalButton>
+                  <ContactModalButton modalCopy={content.contactModal}>
+                    {content.hero.primaryCta}
+                  </ContactModalButton>
                   <Button href="#projects" variant="secondary">
-                    {HERO.secondaryCta}
+                    {content.hero.secondaryCta}
                   </Button>
                 </div>
 
                 <div className="mt-10 grid gap-3 sm:grid-cols-3">
-                  {HERO_STATS.map((stat) => (
+                  {content.heroStats.map((stat) => (
                     <div
                       key={stat.label}
                       className="rounded-lg border border-white/10 bg-white/[0.04] p-4 backdrop-blur-xl"
@@ -72,7 +92,7 @@ export default function Home() {
                   <div className="overflow-hidden rounded-[inherit] bg-slate-950/80">
                     <Image
                       src="/images/aurum-hero.png"
-                      alt={`${COMPANY.name} digital product dashboard and mobile app interfaces`}
+                      alt={content.hero.imageAlt}
                       width={1672}
                       height={941}
                       priority
@@ -90,14 +110,14 @@ export default function Home() {
           <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
             <Reveal>
               <SectionTitle
-                eyebrow={SECTIONS.about.eyebrow}
-                title={SECTIONS.about.title}
+                eyebrow={content.sections.about.eyebrow}
+                title={content.sections.about.title}
               />
             </Reveal>
             <Reveal delay={0.08}>
               <div className="gradient-border p-px">
                 <div className="rounded-[inherit] bg-white/[0.06] p-6 text-lg leading-8 text-slate-300 backdrop-blur-xl sm:p-8">
-                  {SECTIONS.about.description}
+                  {content.sections.about.description}
                 </div>
               </div>
             </Reveal>
@@ -108,13 +128,13 @@ export default function Home() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal>
               <SectionTitle
-                eyebrow={SECTIONS.services.eyebrow}
-                title={SECTIONS.services.title}
+                eyebrow={content.sections.services.eyebrow}
+                title={content.sections.services.title}
               />
             </Reveal>
 
             <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {SERVICES.map((service, index) => (
+              {content.services.map((service, index) => (
                 <Reveal key={service.title} delay={index * 0.04}>
                   <ServiceCard service={service} index={index} />
                 </Reveal>
@@ -127,13 +147,13 @@ export default function Home() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal>
               <SectionTitle
-                eyebrow={SECTIONS.projects.eyebrow}
-                title={SECTIONS.projects.title}
+                eyebrow={content.sections.projects.eyebrow}
+                title={content.sections.projects.title}
               />
             </Reveal>
 
             <div className="mt-10 grid gap-4 md:grid-cols-5">
-              {PROJECTS.map((project, index) => (
+              {projects.map((project, index) => (
                 <Reveal key={project.name} delay={index * 0.04}>
                   <ProjectCard project={project} />
                 </Reveal>
@@ -146,9 +166,9 @@ export default function Home() {
           <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:px-8">
             <Reveal>
               <SectionTitle
-                eyebrow={SECTIONS.contact.eyebrow}
-                title={SECTIONS.contact.title}
-                description={SECTIONS.contact.description}
+                eyebrow={content.sections.contact.eyebrow}
+                title={content.sections.contact.title}
+                description={content.sections.contact.description}
               />
             </Reveal>
 
@@ -160,7 +180,7 @@ export default function Home() {
                     className="rounded-md border border-white/10 bg-white/[0.04] p-5 transition hover:border-cyan-300/50 hover:bg-cyan-300/10"
                   >
                     <span className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">
-                      Phone
+                      {content.contactLabels.phone}
                     </span>
                     <span className="mt-2 block text-base font-semibold text-white">
                       {COMPANY.phone}
@@ -171,7 +191,7 @@ export default function Home() {
                     className="rounded-md border border-white/10 bg-white/[0.04] p-5 transition hover:border-amber-300/50 hover:bg-amber-300/10"
                   >
                     <span className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">
-                      Email
+                      {content.contactLabels.email}
                     </span>
                     <span className="mt-2 block text-base font-semibold text-white">
                       {COMPANY.email}
@@ -179,7 +199,7 @@ export default function Home() {
                   </a>
                   <div className="rounded-md border border-white/10 bg-white/[0.04] p-5 sm:col-span-2">
                     <span className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">
-                      Address
+                      {content.contactLabels.address}
                     </span>
                     <span className="mt-2 block text-base font-semibold text-white">
                       {COMPANY.address}
@@ -191,7 +211,7 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter footer={content.footer} navItems={content.navItems} />
     </>
   );
 }

@@ -1,8 +1,13 @@
 import { COMPANY } from "@/constants/company";
-import { FOOTER_DESCRIPTION, NAV_ITEMS } from "@/constants/landing";
 import { CONTACT_CHANNELS } from "@/lib/contact";
+import type { FooterContent, NavItem } from "@/types/landing";
 
-export function SiteFooter() {
+type SiteFooterProps = {
+  footer: FooterContent;
+  navItems: NavItem[];
+};
+
+export function SiteFooter({ footer, navItems }: SiteFooterProps) {
   return (
     <footer className="border-t border-white/10 bg-[#05070f]">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-10 sm:px-6 md:grid-cols-[1fr_1.2fr] lg:px-8">
@@ -16,15 +21,17 @@ export function SiteFooter() {
             </span>
           </div>
           <p className="mt-4 max-w-md text-sm leading-6 text-slate-400">
-            {FOOTER_DESCRIPTION}
+            {footer.description}
           </p>
         </div>
 
         <div className="grid gap-8 sm:grid-cols-2">
           <div>
-            <h3 className="text-sm font-semibold text-white">Navigate</h3>
+            <h3 className="text-sm font-semibold text-white">
+              {footer.navigateHeading}
+            </h3>
             <div className="mt-4 grid gap-3">
-              {NAV_ITEMS.map((item) => (
+              {navItems.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
@@ -37,7 +44,9 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold text-white">Contact</h3>
+            <h3 className="text-sm font-semibold text-white">
+              {footer.contactHeading}
+            </h3>
             <div className="mt-4 grid gap-3">
               {CONTACT_CHANNELS.map((channel) => (
                 <a
@@ -53,7 +62,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-white/10 px-4 py-5 text-center text-xs text-slate-500">
-        © {new Date().getFullYear()} {COMPANY.name}. All rights reserved.
+        © {new Date().getFullYear()} {COMPANY.name}. {footer.rights}
       </div>
     </footer>
   );

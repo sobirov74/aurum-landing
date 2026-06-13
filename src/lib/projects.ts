@@ -1,16 +1,16 @@
 import { COMPANY } from "@/constants/company";
-import type { Project } from "@/types/landing";
+import type { Project, ProjectLabels } from "@/types/landing";
 
-export function getProjects(): Project[] {
+export function getProjects(labels: ProjectLabels): Project[] {
   return [
     ...COMPANY.completedProjects.map((name) => ({
       name,
-      type: "Web platform",
+      type: labels.webPlatform,
       href: `https://${name}`,
     })),
     ...COMPANY.mobileApps.map((name) => ({
-      name: `${name} mobile app`,
-      type: "Mobile product",
+      name: `${name} ${labels.mobileAppSuffix}`,
+      type: labels.mobileProduct,
     })),
   ];
 }
