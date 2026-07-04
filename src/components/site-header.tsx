@@ -13,15 +13,19 @@ type SiteHeaderProps = {
   contactModal: ContactModalCopy;
   header: HeaderContent;
   locale: Locale;
+  navBasePath?: string;
   navItems: NavItem[];
+  routePath?: string;
 };
 
 function LanguageSwitcher({
   currentLocale,
   header,
+  routePath = "",
 }: {
   currentLocale: Locale;
   header: HeaderContent;
+  routePath?: string;
 }) {
   return (
     <div
@@ -31,7 +35,7 @@ function LanguageSwitcher({
       {LOCALES.map((locale) => (
         <a
           key={locale}
-          href={`/${locale}`}
+          href={`/${locale}${routePath}`}
           aria-current={locale === currentLocale ? "page" : undefined}
           aria-label={header.languageNames[locale]}
           className={
@@ -51,13 +55,15 @@ export function SiteHeader({
   contactModal,
   header,
   locale,
+  navBasePath = "",
   navItems,
+  routePath = "",
 }: SiteHeaderProps) {
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-[#05070f]/75 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a
-          href="#top"
+          href={`${navBasePath}#top`}
           className="flex min-w-0 items-center gap-3"
           aria-label={header.homeAria}
         >
@@ -73,7 +79,7 @@ export function SiteHeader({
           {navItems.map((item) => (
             <a
               key={item.href}
-              href={item.href}
+              href={`${navBasePath}${item.href}`}
               className="text-sm font-medium text-slate-300 transition hover:text-amber-200"
             >
               {item.label}
@@ -82,7 +88,11 @@ export function SiteHeader({
         </nav>
 
         <div className="flex items-center gap-2">
-          <LanguageSwitcher currentLocale={locale} header={header} />
+          <LanguageSwitcher
+            currentLocale={locale}
+            header={header}
+            routePath={routePath}
+          />
           <Button
             href={phoneHref()}
             variant="ghost"

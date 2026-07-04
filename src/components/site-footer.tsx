@@ -4,10 +4,15 @@ import type { FooterContent, NavItem } from "@/types/landing";
 
 type SiteFooterProps = {
   footer: FooterContent;
+  navBasePath?: string;
   navItems: NavItem[];
 };
 
-export function SiteFooter({ footer, navItems }: SiteFooterProps) {
+export function SiteFooter({
+  footer,
+  navBasePath = "",
+  navItems,
+}: SiteFooterProps) {
   return (
     <footer className="border-t border-white/10 bg-[#05070f]">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-10 sm:px-6 md:grid-cols-[1fr_1.2fr] lg:px-8">
@@ -34,7 +39,7 @@ export function SiteFooter({ footer, navItems }: SiteFooterProps) {
               {navItems.map((item) => (
                 <a
                   key={item.href}
-                  href={item.href}
+                  href={`${navBasePath}${item.href}`}
                   className="text-sm text-slate-400 transition hover:text-amber-200"
                 >
                   {item.label}
