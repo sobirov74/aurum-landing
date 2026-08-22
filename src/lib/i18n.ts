@@ -2,13 +2,13 @@ export const LOCALES = ["en", "ru", "uz"] as const;
 
 export type Locale = (typeof LOCALES)[number];
 
-export const DEFAULT_LOCALE: Locale = "en";
+export const DEFAULT_LOCALE: Locale = "ru";
 
 export const LANGUAGE_ALTERNATES = {
   en: "/en",
   ru: "/ru",
   uz: "/uz",
-  "x-default": "/en",
+  "x-default": `/${DEFAULT_LOCALE}`,
 } as const;
 
 export function isLocale(value: string): value is Locale {

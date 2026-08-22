@@ -1,10 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
-
-const locales = ["en", "ru", "uz"] as const;
-const defaultLocale = "en";
+import { DEFAULT_LOCALE, LOCALES } from "@/lib/i18n";
 
 function pathnameHasLocale(pathname: string) {
-  return locales.some(
+  return LOCALES.some(
     (locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`),
   );
 }
@@ -30,7 +28,7 @@ function getPreferredLocale(request: NextRequest) {
     }
   }
 
-  return defaultLocale;
+  return DEFAULT_LOCALE;
 }
 
 export function proxy(request: NextRequest) {

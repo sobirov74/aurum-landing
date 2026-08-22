@@ -10,7 +10,12 @@ import { COMPANY, COMPANY_URL } from "@/constants/company";
 import { getLandingContent } from "@/constants/landing";
 import { getSupportContent } from "@/constants/support";
 import { emailHref, phoneHref } from "@/lib/contact";
-import { isLocale, LOCALES, type Locale } from "@/lib/i18n";
+import {
+  DEFAULT_LOCALE,
+  isLocale,
+  LOCALES,
+  type Locale,
+} from "@/lib/i18n";
 import { getProjects } from "@/lib/projects";
 import { safeJsonLd } from "@/lib/seo";
 
@@ -42,7 +47,7 @@ export async function generateMetadata({
       canonical: `/${localeParam}/support`,
       languages: {
         ...supportLanguageAlternates(),
-        "x-default": "/en/support",
+        "x-default": `/${DEFAULT_LOCALE}/support`,
       },
     },
     openGraph: {
