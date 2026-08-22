@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/button";
+import { ProjectCard } from "@/components/project-card";
+import { Reveal } from "@/components/reveal";
+import { SectionTitle } from "@/components/section-title";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { COMPANY, COMPANY_URL } from "@/constants/company";
@@ -8,6 +11,7 @@ import { getLandingContent } from "@/constants/landing";
 import { getSupportContent } from "@/constants/support";
 import { emailHref, phoneHref } from "@/lib/contact";
 import { isLocale, LOCALES, type Locale } from "@/lib/i18n";
+import { getProjects } from "@/lib/projects";
 import { safeJsonLd } from "@/lib/seo";
 
 type SupportPageProps = {
@@ -92,6 +96,7 @@ export default async function SupportPage({ params }: SupportPageProps) {
   const locale = localeParam;
   const landing = getLandingContent(locale);
   const support = getSupportContent(locale);
+  const projects = getProjects(landing.projectLabels);
   const homePath = `/${locale}`;
 
   return (
@@ -178,12 +183,12 @@ export default async function SupportPage({ params }: SupportPageProps) {
         </section>
 
         <section className="py-16 sm:py-20">
-          <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="rounded-lg border border-white/10 bg-white/[0.04] p-6 backdrop-blur-xl sm:p-8">
               <h2 className="text-2xl font-semibold text-white">
                 {support.requestHeading}
               </h2>
-              <ul className="mt-6 grid gap-3">
+              <ul className="mt-6 grid gap-3 md:grid-cols-2 md:gap-x-10">
                 {support.supportTopics.map((topic) => (
                   <li
                     key={topic}
@@ -195,23 +200,28 @@ export default async function SupportPage({ params }: SupportPageProps) {
                 ))}
               </ul>
             </div>
+          </div>
+        </section>
 
-            <div className="rounded-lg border border-white/10 bg-white/[0.04] p-6 backdrop-blur-xl sm:p-8">
-              <h2 className="text-2xl font-semibold text-white">
-                {support.appHeading}
-              </h2>
-              <div className="mt-6 grid gap-3">
-                {support.supportedApps.map((app) => (
-                  <div
-                    key={app}
-                    className="rounded-md border border-white/10 bg-white/[0.04] p-5"
-                  >
-                    <span className="text-base font-semibold text-white">
-                      {app}
-                    </span>
-                  </div>
-                ))}
-              </div>
+        <section className="pb-20 sm:pb-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <Reveal>
+              <SectionTitle
+                eyebrow={support.hero.eyebrow}
+                title={support.appHeading}
+                description={support.appDescription}
+              />
+            </Reveal>
+            <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {projects.map((project, index) => (
+                <Reveal
+                  key={project.id}
+                  delay={index * 0.06}
+                  className={index === 2 ? "md:col-span-2 lg:col-span-1" : undefined}
+                >
+                  <ProjectCard project={project} />
+                </Reveal>
+              ))}
             </div>
           </div>
         </section>

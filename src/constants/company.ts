@@ -3,12 +3,8 @@ export const COMPANY = {
   phone: "+998909520009",
   address: "Zamakhshariy drive 3, house 6",
   email: "info@aurumdevgroup.uz",
-  completedProjects: [
-    "bluvia.uz",
-    "admin.bluvia.uz",
-    "admin.enjoylavash.uz",
-  ],
-  mobileApps: ["Bluvia Delivery", "Enjoy Lavash"],
+  completedProjects: ["Bluvia", "Enjoy Lavash", "ICGL"],
+  mobileApps: ["Bluvia Delivering", "Enjoy Lavash"],
 };
 
 export const COMPANY_URL = "https://aurumdevgroup.uz";

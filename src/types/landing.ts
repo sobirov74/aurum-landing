@@ -22,15 +22,42 @@ export type Service = {
 };
 
 export type Project = {
+  id: "bluvia" | "enjoy-lavash" | "icgl";
   name: string;
   type: string;
-  href?: string;
+  description: string;
+  logo: string;
+  logoAlt: string;
+  logoWidth: number;
+  logoHeight: number;
+  visualClassName: string;
+  statusLabel: string;
+  mobileAppsLabel: string;
+  primaryLinks: ProjectLink[];
+  mobileApp?: {
+    name: string;
+    links: ProjectLink[];
+  };
+};
+
+export type ProjectLink = {
+  label: string;
+  href: string;
 };
 
 export type ProjectLabels = {
-  webPlatform: string;
-  mobileProduct: string;
-  mobileAppSuffix: string;
+  completed: string;
+  deliveryAutomation: string;
+  foodOrdering: string;
+  internationalLogistics: string;
+  bluviaDescription: string;
+  enjoyLavashDescription: string;
+  icglDescription: string;
+  website: string;
+  operationsPanel: string;
+  mobileApps: string;
+  appStore: string;
+  googlePlay: string;
 };
 
 export type ProcessStep = {

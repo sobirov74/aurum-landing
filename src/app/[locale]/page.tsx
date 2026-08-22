@@ -149,12 +149,17 @@ export default async function Home({ params }: HomeProps) {
               <SectionTitle
                 eyebrow={content.sections.projects.eyebrow}
                 title={content.sections.projects.title}
+                description={content.sections.projects.description}
               />
             </Reveal>
 
-            <div className="mt-10 grid gap-4 md:grid-cols-5">
+            <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {projects.map((project, index) => (
-                <Reveal key={project.name} delay={index * 0.04}>
+                <Reveal
+                  key={project.id}
+                  delay={index * 0.06}
+                  className={index === 2 ? "md:col-span-2 lg:col-span-1" : undefined}
+                >
                   <ProjectCard project={project} />
                 </Reveal>
               ))}

@@ -18,7 +18,7 @@ export type SupportContent = {
   responseTime: string;
   supportTopics: string[];
   appHeading: string;
-  supportedApps: string[];
+  appDescription: string;
 };
 
 export const SUPPORT_CONTENT: Record<Locale, SupportContent> = {
@@ -47,8 +47,9 @@ export const SUPPORT_CONTENT: Record<Locale, SupportContent> = {
       "Privacy, data, and service requests",
       "Business or partnership questions",
     ],
-    appHeading: "Supported apps",
-    supportedApps: ["Bluvia Delivery", "Enjoy Lavash"],
+    appHeading: "Apps and platforms we support",
+    appDescription:
+      "Choose a product to open its live platform or download the official mobile app. Our team supports every product shown here.",
   },
   ru: {
     metadata: {
@@ -75,8 +76,9 @@ export const SUPPORT_CONTENT: Record<Locale, SupportContent> = {
       "Запросы по приватности, данным и сервису",
       "Вопросы по бизнесу или партнерству",
     ],
-    appHeading: "Поддерживаемые приложения",
-    supportedApps: ["Bluvia Delivery", "Enjoy Lavash"],
+    appHeading: "Приложения и платформы с поддержкой",
+    appDescription:
+      "Выберите продукт, чтобы открыть рабочую платформу или скачать официальное мобильное приложение. Наша команда поддерживает каждый продукт в этом списке.",
   },
   uz: {
     metadata: {
@@ -103,8 +105,9 @@ export const SUPPORT_CONTENT: Record<Locale, SupportContent> = {
       "Maxfiylik, ma'lumotlar va xizmat so'rovlari",
       "Biznes yoki hamkorlik savollari",
     ],
-    appHeading: "Qo'llab-quvvatlanadigan ilovalar",
-    supportedApps: ["Bluvia Delivery", "Enjoy Lavash"],
+    appHeading: "Qo'llab-quvvatlanadigan ilova va platformalar",
+    appDescription:
+      "Ishlayotgan platformani ochish yoki rasmiy mobil ilovani yuklab olish uchun mahsulotni tanlang. Jamoamiz bu yerdagi barcha mahsulotlarni qo'llab-quvvatlaydi.",
   },
 };
 

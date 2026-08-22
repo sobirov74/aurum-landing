@@ -27,7 +27,7 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
     },
     heroStats: [
       { value: "6", label: "core service lines" },
-      { value: "5", label: "completed products" },
+      { value: "3", label: "completed projects" },
       { value: "AI", label: "automation mindset" },
     ],
     sections: {
@@ -43,7 +43,9 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
       },
       projects: {
         eyebrow: "Completed projects",
-        title: "Platforms and apps already shipped.",
+        title: "Digital products built, launched, and working in the real world.",
+        description:
+          "Explore three production projects across delivery automation, food ordering, and international logistics. Hover over a project to open its mobile apps.",
       },
       contact: {
         eyebrow: "Contact",
@@ -131,9 +133,21 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
       },
     },
     projectLabels: {
-      webPlatform: "Web platform",
-      mobileProduct: "Mobile product",
-      mobileAppSuffix: "mobile app",
+      completed: "Completed",
+      deliveryAutomation: "Delivery automation",
+      foodOrdering: "Food ordering ecosystem",
+      internationalLogistics: "International logistics",
+      bluviaDescription:
+        "An end-to-end delivery operations system for orders, couriers, optimized routes, live maps, rented inventory, finance, and analytics.",
+      enjoyLavashDescription:
+        "A connected restaurant ordering ecosystem with an online menu, customer mobile apps, delivery ordering, and an operations dashboard.",
+      icglDescription:
+        "A multilingual freight platform for cross-border road logistics, shipment tracking, customs coordination, and operations between Central Asia and Europe.",
+      website: "Visit website",
+      operationsPanel: "Operations panel",
+      mobileApps: "Mobile apps",
+      appStore: "App Store",
+      googlePlay: "Google Play",
     },
   },
   ru: {
@@ -155,7 +169,7 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
     },
     heroStats: [
       { value: "6", label: "направлений услуг" },
-      { value: "5", label: "готовых продуктов" },
+      { value: "3", label: "завершенных проекта" },
       { value: "AI", label: "автоматизация с ИИ" },
     ],
     sections: {
@@ -172,7 +186,9 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
       },
       projects: {
         eyebrow: "Готовые проекты",
-        title: "Платформы и приложения, которые уже запущены.",
+        title: "Цифровые продукты, которые созданы, запущены и работают.",
+        description:
+          "Три реальных проекта в автоматизации доставки, заказе еды и международной логистике. Наведите на карточку проекта, чтобы открыть мобильные приложения.",
       },
       contact: {
         eyebrow: "Контакты",
@@ -260,9 +276,21 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
       },
     },
     projectLabels: {
-      webPlatform: "Веб-платформа",
-      mobileProduct: "Мобильный продукт",
-      mobileAppSuffix: "мобильное приложение",
+      completed: "Завершен",
+      deliveryAutomation: "Автоматизация доставки",
+      foodOrdering: "Экосистема заказа еды",
+      internationalLogistics: "Международная логистика",
+      bluviaDescription:
+        "Комплексная система управления доставкой: заказы, курьеры, оптимальные маршруты, живая карта, возвратная тара, финансы и аналитика.",
+      enjoyLavashDescription:
+        "Единая экосистема ресторана с онлайн-меню, клиентскими мобильными приложениями, заказом доставки и операционной панелью.",
+      icglDescription:
+        "Многоязычная грузовая платформа для международных автоперевозок, отслеживания грузов, координации таможни и маршрутов между Центральной Азией и Европой.",
+      website: "Открыть сайт",
+      operationsPanel: "Панель управления",
+      mobileApps: "Мобильные приложения",
+      appStore: "App Store",
+      googlePlay: "Google Play",
     },
   },
   uz: {
@@ -284,7 +312,7 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
     },
     heroStats: [
       { value: "6", label: "asosiy xizmat yo'nalishi" },
-      { value: "5", label: "yakunlangan mahsulot" },
+      { value: "3", label: "yakunlangan loyiha" },
       { value: "AI", label: "AI bilan avtomatlashtirish" },
     ],
     sections: {
@@ -302,7 +330,9 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
       },
       projects: {
         eyebrow: "Yakunlangan loyihalar",
-        title: "Allaqachon ishga tushirilgan platformalar va ilovalar.",
+        title: "Yaratilgan, ishga tushirilgan va amalda ishlayotgan raqamli mahsulotlar.",
+        description:
+          "Yetkazib berishni avtomatlashtirish, ovqat buyurtma qilish va xalqaro logistika bo'yicha uchta real loyiha. Mobil ilovalarni ochish uchun loyiha ustiga kursorni olib boring.",
       },
       contact: {
         eyebrow: "Aloqa",
@@ -390,9 +420,21 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
       },
     },
     projectLabels: {
-      webPlatform: "Veb-platforma",
-      mobileProduct: "Mobil mahsulot",
-      mobileAppSuffix: "mobil ilovasi",
+      completed: "Yakunlangan",
+      deliveryAutomation: "Yetkazib berishni avtomatlashtirish",
+      foodOrdering: "Ovqat buyurtma ekotizimi",
+      internationalLogistics: "Xalqaro logistika",
+      bluviaDescription:
+        "Buyurtmalar, kuryerlar, optimal yo'nalishlar, jonli xarita, mijozdagi idishlar, moliya va tahlilni birlashtirgan yetkazib berish boshqaruv tizimi.",
+      enjoyLavashDescription:
+        "Onlayn menyu, mijoz mobil ilovalari, yetkazib berish buyurtmalari va operatsion boshqaruv paneliga ega restoran ekotizimi.",
+      icglDescription:
+        "Markaziy Osiyo va Yevropa o'rtasidagi xalqaro avtomobil tashuvi, yukni kuzatish, bojxona muvofiqlashtiruvi va operatsiyalar uchun ko'p tilli platforma.",
+      website: "Saytni ochish",
+      operationsPanel: "Boshqaruv paneli",
+      mobileApps: "Mobil ilovalar",
+      appStore: "App Store",
+      googlePlay: "Google Play",
     },
   },
 };
